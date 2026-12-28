@@ -10,6 +10,7 @@ import copy
 import json
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Mapping
@@ -27,6 +28,7 @@ from agent.security import (SLUG, SecurityViolation, check_content, check_policy
 from agent.wallet import read_wallet
 
 KEEP_DRY_RUN_ENTRIES = 3
+RETRY_DELAY_SECONDS = 5
 PUBLIC_API_CALLS = 60
 MAX_CONTEXT_CHARS = 24_000
 OPEN_BETS = ("TESTING", "LIVE")
@@ -120,6 +122,7 @@ def decide(cfg: Config, guard: BudgetGuard, journal: dict, pulse_id: str,
     context = build_context(cfg, guard, journal)
     problem = "no reply"
     user = context
+    fallbacks = list(cfg.fallback_models)
     while True:
         try:
             worst = guard.authorize(system + user)
@@ -130,8 +133,12 @@ def decide(cfg: Config, guard: BudgetGuard, journal: dict, pulse_id: str,
         except NetError as exc:
             guard.record(pulse_id, None, worst, maybe_billed=exc.maybe_billed)
             problem = str(exc)
-            if exc.status in (400, 401, 402, 403, 404):
+            if fallbacks and (exc.status in (404, 429) or (exc.status or 0) >= 500):
+                cfg.model = fallbacks.pop(0)  # busy or withdrawn: the next call is priced as the new model
+            elif exc.status in (400, 401, 402, 403, 404):
                 raise BadDecision(problem) from None  # retrying cannot help
+            if guard.calls < cfg.max_llm_calls:
+                time.sleep(RETRY_DELAY_SECONDS)
             continue
         if not cfg.dry_run:
             guard.record(pulse_id, usage, worst)
@@ -299,7 +306,8 @@ def run_pulse(root: Path = ROOT, env: Mapping[str, str] | None = None, force_dry
             mode, counter, prefix = "rehearsal", "rehearsal_count", "TEST"
         else:
             mode, counter, prefix = "live", "pulse_count", "PULSE"
-        cfg.price()
+        for name in (cfg.model, *cfg.fallback_models):
+            cfg.price(name)  # refuse the whole pulse if any model it might use cannot be metered
         if not cfg.api_key:
             raise ConfigError("LLM_API_KEY is not set")
         checkpoint[counter] += 1

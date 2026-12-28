@@ -81,6 +81,7 @@ class Config:
     budget_max: Decimal
     survival_cost: Decimal
     api_key: str = field(default="", repr=False)
+    fallback_models: tuple[str, ...] = ()
     telegram_token: str = field(default="", repr=False)
     telegram_chat_id: str = field(default="", repr=False)
 
@@ -92,12 +93,13 @@ class Config:
     def lifecycle(self) -> dict:
         return self.raw["lifecycle"]
 
-    def price(self) -> dict:
-        entry = self.raw["pricing"]["models"].get(self.model)
+    def price(self, model: str | None = None) -> dict:
+        model = model or self.model
+        entry = self.raw["pricing"]["models"].get(model)
         if not isinstance(entry, dict):
-            raise ConfigError(f"model {self.model!r} has no entry in config.json -> pricing, so it cannot be metered")
+            raise ConfigError(f"model {model!r} has no entry in config.json -> pricing, so it cannot be metered")
         if self.llm_mode == "free" and not entry.get("free"):
-            raise ConfigError(f"LLM_MODE=free but {self.model!r} is not marked free")
+            raise ConfigError(f"LLM_MODE=free but {model!r} is not marked free")
         return entry
 
 
@@ -127,13 +129,15 @@ def load_config(root: Path = ROOT, env: Mapping[str, str] | None = None, force_d
     if limit <= 0:
         raise ConfigError("budget limit must be positive")
 
+    model = get("LLM_MODEL") or profile["model"]
     return Config(
         root=root,
         raw=raw,
         dry_run=force_dry_run or dry_run,
         llm_mode=mode,
         base_url=base_url,
-        model=get("LLM_MODEL") or profile["model"],
+        model=model,
+        fallback_models=tuple(m for m in profile.get("fallback_models", ()) if m != model),
         max_output_tokens=int(profile["max_output_tokens"]),
         max_tokens_param=profile.get("max_tokens_param", "max_tokens"),
         json_mode=bool(profile.get("json_mode")),

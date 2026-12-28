@@ -37,6 +37,7 @@
       "free": {
         "base_url": "https://openrouter.ai/api/v1",
         "model": "google/gemma-4-31b-it:free",
+        "fallback_models": ["z-ai/glm-5.3:free", "nvidia/nemotron-3.5-super-vl:free"],
         "max_output_tokens": 6000,
         "max_tokens_param": "max_tokens",
         "json_mode": true
@@ -60,6 +61,7 @@
     "models": {
       "google/gemma-4-31b-it:free": { "input": 0, "cached_input": 0, "output": 0, "free": true },
       "z-ai/glm-5.3:free": { "input": 0, "cached_input": 0, "output": 0, "free": true },
+      "nvidia/nemotron-3.5-super-vl:free": { "input": 0, "cached_input": 0, "output": 0, "free": true },
       "openai/gpt-6-luna": { "input": 0.10, "cached_input": 0.01, "output": 0.50 },
       "openai/gpt-6.1-terra": { "input": 1.00, "cached_input": 0.05, "output": 5.00 },
       "openai/gpt-6.1-sol": { "input": 2.00, "cached_input": 0.10, "output": 10.00 },

@@ -6,6 +6,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from pathlib import Path
+from unittest import mock
 
 from agent import admin, security, wallet
 from agent.budget import BudgetGuard, CallLimitReached, Terminated, iso
@@ -36,6 +37,9 @@ class Sandbox(unittest.TestCase):
     """Each test runs on a throwaway copy with pristine state."""
 
     def setUp(self):
+        delay = mock.patch("agent.heartbeat.RETRY_DELAY_SECONDS", 0)
+        delay.start()
+        self.addCleanup(delay.stop)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
@@ -341,6 +345,33 @@ class PulseTests(Sandbox):
         entry = self.pulse(reply(), LIVE)
         self.assertEqual((entry["pulse_id"], entry["cost_usd"], entry["status"]), ("TEST-0001", 0, "STANDBY"))
         self.assertIsNone(self.get("state/checkpoint.json")["deadline_at"])
+
+    def test_busy_free_model_falls_back_within_the_call_cap(self):
+        tried = []
+
+        def busy(cfg, system, user):
+            tried.append(cfg.model)
+            if len(tried) < 3:
+                raise NetError("HTTP 429", status=429)
+            return reply()(cfg, system, user)
+        self.assertEqual(self.pulse(busy, LIVE)["action"], "Did a thing")
+        self.assertEqual(len(set(tried)), 3)
+        self.assertEqual([c["model"] for c in self.get("data/ledger.json")["api_calls"]], tried)
+
+        def always_busy(cfg, system, user):
+            tried.append(cfg.model)
+            raise NetError("HTTP 429", status=429)
+        tried.clear()
+        self.assertEqual(self.pulse(always_busy, LIVE)["action"], "No decision")
+        self.assertEqual(len(tried), 3)
+
+    def test_fallback_must_be_free_and_priced(self):
+        for name in ("openai/gpt-6.1-terra", "unknown/model:free"):
+            config = load_json(REPO / "config.json")
+            config["llm"]["profiles"]["free"]["fallback_models"] = [name]
+            self.put("config.json", config)
+            with self.assertRaises(ConfigError):
+                self.pulse(no_network, LIVE)
 
     def test_admin_flow(self):
         with self.assertRaises(ConfigError):
