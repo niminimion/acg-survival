@@ -2,6 +2,17 @@
   "schema_version": 1,
   "entries": [
     {
+      "pulse_id": "TEST-0001",
+      "timestamp": "2026-12-28T12:45:27Z",
+      "mode": "rehearsal",
+      "status": "STANDBY",
+      "cost_usd": 0.0,
+      "action": "No decision",
+      "summary": "The model gave no usable decision this pulse: HTTP 429. Nothing was changed.",
+      "results": [],
+      "firewall_blocked_count": 0
+    },
+    {
       "pulse_id": "DRY-1228-122710",
       "timestamp": "2026-12-28T12:27:10Z",
       "mode": "dry_run",

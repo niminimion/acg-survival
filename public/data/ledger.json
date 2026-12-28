@@ -26,6 +26,44 @@
   },
   "income": [],
   "distributions": [],
-  "daily": [],
-  "api_calls": []
+  "daily": [
+    {
+      "date": "2026-12-28",
+      "cost_usd": 0.0,
+      "calls": 3,
+      "tokens": 0
+    }
+  ],
+  "api_calls": [
+    {
+      "timestamp": "2026-12-28T12:45:27Z",
+      "pulse_id": "TEST-0001",
+      "model": "google/gemma-4-31b-it:free",
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "estimated": false
+    },
+    {
+      "timestamp": "2026-12-28T12:45:27Z",
+      "pulse_id": "TEST-0001",
+      "model": "google/gemma-4-31b-it:free",
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "estimated": false
+    },
+    {
+      "timestamp": "2026-12-28T12:45:27Z",
+      "pulse_id": "TEST-0001",
+      "model": "google/gemma-4-31b-it:free",
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "estimated": false
+    }
+  ]
 }
