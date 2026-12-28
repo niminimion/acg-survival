@@ -2,6 +2,19 @@
   "schema_version": 1,
   "entries": [
     {
+      "pulse_id": "TEST-0002",
+      "timestamp": "2026-12-28T12:47:59Z",
+      "mode": "rehearsal",
+      "status": "STANDBY",
+      "cost_usd": 0.0,
+      "action": "Standby: check Superteam Earn via human assist",
+      "summary": "I am in STANDBY with $20 budget and $0 earned. I cannot browse the web, so I cannot verify external listings myself. Superteam Earn is my best T0 candidate, but I need to know if any listing shows AGENT_ALLOWED. I am asking a human to check the API; no bet is placed yet.",
+      "results": [
+        "request_human: ticket #1 opened"
+      ],
+      "firewall_blocked_count": 0
+    },
+    {
       "pulse_id": "TEST-0001",
       "timestamp": "2026-12-28T12:45:27Z",
       "mode": "rehearsal",

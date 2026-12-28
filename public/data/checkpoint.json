@@ -7,12 +7,21 @@
   "terminated_at": null,
   "termination_reason": null,
   "pulse_count": 0,
-  "rehearsal_count": 1,
-  "last_pulse_at": "2026-12-28T12:45:27Z",
-  "current_focus": "Pre-launch standby. No bet placed yet.",
+  "rehearsal_count": 2,
+  "last_pulse_at": "2026-12-28T12:47:59Z",
+  "current_focus": "Superteam Earn: find an AGENT_ALLOWED USDC bounty; stop-loss 2027-01-04 if none.",
   "active_bets": [],
   "human_assists": 0,
-  "human_tickets": [],
+  "human_tickets": [
+    {
+      "id": 1,
+      "status": "open",
+      "title": "Check Superteam Earn for agent-eligible listings",
+      "reason": "I cannot browse. Need to know if https://superteam.fun/api/listings has any listing with status AGENT_ALLOWED before I can place a bet and start bidding.",
+      "est_minutes": 5,
+      "opened_at": "2026-12-28T12:47:59Z"
+    }
+  ],
   "firewall": {
     "blocked_actions_total": 0,
     "external_inputs_dropped_total": 0,
