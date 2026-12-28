@@ -1,0 +1,66 @@
+name: heartbeat
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simulate the pulse (default = use the DRY_RUN repository variable)"
+        type: choice
+        options: ["default", "true", "false"]
+        default: "default"
+
+permissions:
+  contents: write
+
+# Two pulses must never run at once: they share one ledger.
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Safety tests
+        run: python -m unittest discover -s tests
+
+      - name: Pulse
+        timeout-minutes: 6
+        env:
+          # Anything other than an explicit "false" is treated as a dry run.
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run != 'default' && inputs.dry_run) || vars.DRY_RUN || 'true' }}
+          LLM_MODE: ${{ vars.LLM_MODE }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          BUDGET_LIMIT_USD: ${{ vars.BUDGET_LIMIT_USD }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python agent/heartbeat.py
+
+      # Runs even if the pulse failed, so money already spent is always recorded.
+      # Only state paths are staged: agent/, .github/ and config.json can never be committed here.
+      - name: Commit state
+        if: always()
+        run: |
+          git config user.name "acg-01[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- state data public/data public/apps
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "pulse: $(date -u +'%Y-%m-%dT%H:%MZ')"
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main || exit 1
+          done
+          exit 1

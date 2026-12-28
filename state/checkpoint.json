@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "STANDBY",
+  "cycle": 0,
+  "day0_at": null,
+  "deadline_at": null,
+  "terminated_at": null,
+  "termination_reason": null,
+  "pulse_count": 0,
+  "rehearsal_count": 0,
+  "last_pulse_at": null,
+  "current_focus": "Pre-launch standby. No bet placed yet.",
+  "active_bets": [],
+  "human_assists": 0,
+  "human_tickets": [],
+  "firewall": {
+    "blocked_actions_total": 0,
+    "external_inputs_dropped_total": 0
+  }
+}

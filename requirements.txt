@@ -1,0 +1,2 @@
+# Intentionally empty: the engine runs on the Python 3.11+ standard library only.
+# Fewer dependencies = no install step in CI and no supply-chain surface near the API key.

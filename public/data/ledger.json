@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "budget_limit_usd": 20.0,
+  "survival_cost_usd": 20.0,
+  "spent_cycle_usd": 0.0,
+  "spent_total_usd": 0.0,
+  "remaining_usd": 20.0,
+  "revenue": {
+    "earned_cycle_usd": 0.0,
+    "earned_total_usd": 0.0,
+    "tips_cycle_usd": 0.0,
+    "tips_total_usd": 0.0
+  },
+  "profit_split": {
+    "creator_pct": 35,
+    "agent_pct": 65
+  },
+  "wallet": {
+    "network": "base",
+    "address": "",
+    "explorer_url": null,
+    "usdc_balance": null,
+    "status": "not_configured",
+    "checked_at": null
+  },
+  "income": [],
+  "distributions": [],
+  "daily": [],
+  "api_calls": []
+}

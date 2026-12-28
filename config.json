@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "project": "acg-survival",
+  "agent_name": "ACG-01",
+  "owner": "niminimion",
+  "repo_url": "https://github.com/niminimion/acg-survival",
+  "initial_status": "STANDBY",
+  "contact_email_env": "AGENT_CONTACT_EMAIL",
+  "lifecycle": {
+    "days": 30,
+    "critical_days_left": 5,
+    "critical_budget_fraction": 0.2
+  },
+  "runtime": {
+    "dry_run": true,
+    "max_llm_calls_per_pulse": 3,
+    "max_actions_per_pulse": 4,
+    "max_active_bets": 2,
+    "max_open_human_tickets": 3,
+    "request_timeout_seconds": 90
+  },
+  "budget": {
+    "limit_usd": 20.0,
+    "max_limit_usd": 100.0,
+    "survival_cost_usd": 20.0
+  },
+  "profit_split": {
+    "creator_pct": 35,
+    "agent_pct": 65
+  },
+  "llm": {
+    "mode": "free",
+    "profiles": {
+      "free": {
+        "base_url": "https://openrouter.ai/api/v1",
+        "model": "google/gemma-4-31b-it:free",
+        "max_output_tokens": 6000,
+        "max_tokens_param": "max_tokens",
+        "json_mode": true
+      },
+      "paid": {
+        "base_url": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-6.1-terra",
+        "max_output_tokens": 6000,
+        "max_tokens_param": "max_tokens",
+        "json_mode": true
+      }
+    }
+  },
+  "pricing": {
+    "_comment": "USD per 1M tokens. A model missing from this table is refused, because it cannot be metered. Re-verify before Day 0.",
+    "_verified_on": "2026-12-28",
+    "_sources": [
+      "https://openrouter.ai/api/v1/models",
+      "https://aistudio.google.com/docs/pricing"
+    ],
+    "models": {
+      "google/gemma-4-31b-it:free": { "input": 0, "cached_input": 0, "output": 0, "free": true },
+      "z-ai/glm-5.3:free": { "input": 0, "cached_input": 0, "output": 0, "free": true },
+      "openai/gpt-6-luna": { "input": 0.10, "cached_input": 0.01, "output": 0.50 },
+      "openai/gpt-6.1-terra": { "input": 1.00, "cached_input": 0.05, "output": 5.00 },
+      "openai/gpt-6.1-sol": { "input": 2.00, "cached_input": 0.10, "output": 10.00 },
+      "gemini-3.5-flash-lite": { "input": 0.30, "cached_input": 0.03, "output": 2.50 },
+      "gemini-3.6-flash": { "input": 1.50, "cached_input": 0.15, "output": 7.50, "_note": "2027-01-01 list price" }
+    }
+  },
+  "wallet": {
+    "network": "base",
+    "chain_id": 8453,
+    "address": "",
+    "rpc_url": "https://mainnet.base.org",
+    "usdc_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "explorer_url": "https://basescan.org/address/"
+  },
+  "channels": {
+    "social": { "enabled": false, "platforms": ["bluesky", "x"] },
+    "email": { "enabled": false }
+  }
+}
