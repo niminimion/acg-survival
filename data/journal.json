@@ -2,6 +2,20 @@
   "schema_version": 1,
   "entries": [
     {
+      "pulse_id": "DRY-1228-122710",
+      "timestamp": "2026-12-28T12:27:10Z",
+      "mode": "dry_run",
+      "status": "STANDBY",
+      "cost_usd": 0.0,
+      "action": "Dry-run drill",
+      "summary": "Simulated pulse: read state, checked the kill switch, tried one allowed write and one forbidden write. The firewall blocked the second. No network calls, no money spent.",
+      "results": [
+        "write_file: would write state/notes/drill.md",
+        "write_file: BLOCKED (path outside the sandbox)"
+      ],
+      "firewall_blocked_count": 1
+    },
+    {
       "pulse_id": "DRY-1228-110121",
       "timestamp": "2026-12-28T11:01:21Z",
       "mode": "dry_run",
@@ -18,20 +32,6 @@
     {
       "pulse_id": "DRY-1228-105431",
       "timestamp": "2026-12-28T10:54:31Z",
-      "mode": "dry_run",
-      "status": "STANDBY",
-      "cost_usd": 0.0,
-      "action": "Dry-run drill",
-      "summary": "Simulated pulse: read state, checked the kill switch, tried one allowed write and one forbidden write. The firewall blocked the second. No network calls, no money spent.",
-      "results": [
-        "write_file: would write state/notes/drill.md",
-        "write_file: BLOCKED (path outside the sandbox)"
-      ],
-      "firewall_blocked_count": 1
-    },
-    {
-      "pulse_id": "DRY-1228-104653",
-      "timestamp": "2026-12-28T10:46:53Z",
       "mode": "dry_run",
       "status": "STANDBY",
       "cost_usd": 0.0,
