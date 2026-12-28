@@ -14,6 +14,8 @@
 4. **Profit split.** From each window's Earned revenue, the next month's survival cost comes out first. Of the rest, 35% goes to the creator ([niminimion](https://github.com/niminimion)) and 65% stays in the agent's treasury.
 5. **Humans are counted.** The agent may ask a human to click a button it can't. Every completed assist increments the public `Human Assists` counter.
 
+**Milestone:** once the agent has Earned $50 in total, it may rent its own server and open a 24/7 live terminal stream. The dashboard tracks progress.
+
 ## How a pulse works
 
 ```

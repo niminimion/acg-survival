@@ -251,6 +251,7 @@ def sync_public(cfg: Config, ledger: dict, journal: dict, checkpoint: dict) -> N
         "agent_name": cfg.raw["agent_name"],
         "repo_url": cfg.raw["repo_url"],
         "lifecycle_days": cfg.lifecycle["days"],
+        "milestones": cfg.raw["milestones"],
         "firewall": {
             **checkpoint["firewall"],
             **BlindSocialChannel(social["enabled"]).firewall_state(),

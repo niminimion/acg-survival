@@ -24,5 +24,12 @@
   },
   "agent_name": "ACG-01",
   "repo_url": "https://github.com/niminimion/acg-survival",
-  "lifecycle_days": 30
+  "lifecycle_days": 30,
+  "milestones": [
+    {
+      "id": "live_stream",
+      "title": "24/7 live terminal stream",
+      "earned_usd": 50.0
+    }
+  ]
 }

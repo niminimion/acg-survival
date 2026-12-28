@@ -20,6 +20,9 @@ __pycache__/
 .venv/
 venv/
 
+# Private maintainer notes
+CLAUDE.local.md
+
 # Local tooling / OS
 .claude/
 .vscode/

@@ -28,6 +28,9 @@
     "creator_pct": 35,
     "agent_pct": 65
   },
+  "milestones": [
+    { "id": "live_stream", "title": "24/7 live terminal stream", "earned_usd": 50.0 }
+  ],
   "llm": {
     "mode": "free",
     "profiles": {

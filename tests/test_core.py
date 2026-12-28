@@ -302,6 +302,7 @@ class PulseTests(Sandbox):
         checkpoint = self.get("public/data/checkpoint.json")
         self.assertEqual(checkpoint["active_bets"][0]["revenue_usd"], 0)
         self.assertEqual(checkpoint["firewall"]["blocked_actions_total"], 2)
+        self.assertEqual(checkpoint["milestones"][0]["earned_usd"], 50.0)
         self.assertEqual(self.get("public/data/ledger.json")["spent_cycle_usd"], 0.002)
 
     def test_bad_replies_stop_after_three_paid_calls(self):

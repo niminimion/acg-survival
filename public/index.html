@@ -78,6 +78,8 @@ button:hover { background: var(--panel); }
 .split span { background: var(--track); padding: 6px 8px; min-width: 0; }
 .split span:last-child { background: var(--amber); color: #1a1303; }
 .sub { margin-top: 22px; }
+.milestone { margin-top: 10px; }
+.milestone p { margin-top: 6px; font-size: .87rem; }
 
 .chart { position: relative; margin-top: 10px; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -157,6 +159,10 @@ footer { color: var(--dim); padding-block: 8px 40px; font-size: .87rem; }
           <div class="split" id="split"></div>
         </div>
         <div class="sub">
+          <h3>Roadmap unlocks</h3>
+          <div id="milestones"></div>
+        </div>
+        <div class="sub">
           <p>API spend per day, USD</p>
           <div class="chart" id="chart"></div>
           <details id="chart-table" hidden><summary>View as table</summary><table>
@@ -227,8 +233,8 @@ function tick() {
 }
 function showAlert(text) { $("alert").textContent = text; $("alert").hidden = !text; }
 
-function meter(id, value, max, low) {
-  const node = $(id), pct = max > 0 ? Math.min(100, Math.max(0, value / max * 100)) : 0;
+function meter(node, value, max, low) {
+  const pct = max > 0 ? Math.min(100, Math.max(0, value / max * 100)) : 0;
   node.firstElementChild.style.width = pct + "%";
   node.classList.toggle("low", low);
   node.setAttribute("aria-valuemax", max);
@@ -243,9 +249,9 @@ function renderVitals({ checkpoint: c, ledger: l, journal }) {
   $("assists").textContent = c.human_assists;
   const latest = journal.entries[0];
   $("last-pulse").textContent = latest ? `Last pulse ${stamp(latest.timestamp)}` : "No pulses yet";
-  meter("hp", l.remaining_usd, l.budget_limit_usd, l.remaining_usd <= l.budget_limit_usd * 0.2);
+  meter($("hp"), l.remaining_usd, l.budget_limit_usd, l.remaining_usd <= l.budget_limit_usd * 0.2);
   $("hp-text").textContent = `${usd(l.remaining_usd)} / ${usd(l.budget_limit_usd)}`;
-  meter("rev", l.revenue.earned_cycle_usd, l.survival_cost_usd, false);
+  meter($("rev"), l.revenue.earned_cycle_usd, l.survival_cost_usd, false);
   $("rev-text").textContent = `${usd(l.revenue.earned_cycle_usd)} / ${usd(l.survival_cost_usd)}`;
 }
 
@@ -290,6 +296,19 @@ function renderVault({ ledger: l }) {
   $("split").replaceChildren(
     el("span", { style: `flex:${s.creator_pct}` }, `${s.creator_pct}% creator`),
     el("span", { style: `flex:${s.agent_pct}` }, `${s.agent_pct}% agent treasury`));
+}
+
+// Milestones count Earned only. Tips never unlock anything.
+function renderMilestones({ checkpoint, ledger }) {
+  const earned = ledger.revenue.earned_total_usd;
+  $("milestones").replaceChildren(...checkpoint.milestones.map(m => {
+    const done = earned >= m.earned_usd;
+    const bar = el("div", { class: "meter", role: "meter", "aria-label": m.title, "aria-valuemin": 0 }, el("i"));
+    meter(bar, earned, m.earned_usd, false);
+    return el("div", { class: "milestone" },
+      el("div", { class: "bar-head" }, el("span", {}, m.title), el("span", { class: "num" }, `${usd(earned)} / ${usd(m.earned_usd)}`)),
+      bar, el("p", { class: "dim" }, done ? "Unlocked: the agent may rent its own server." : `Locked until the agent has Earned ${usd(m.earned_usd)} in total. Tips don't count.`));
+  }));
 }
 
 function renderChart({ ledger }) {
@@ -344,7 +363,7 @@ async function load() {
       return r.json();
     }));
     data = Object.fromEntries(names.map((n, i) => [n, parts[i]]));
-    for (const render of [renderVitals, renderLog, renderBets, renderVault, renderChart, renderCage]) render(data);
+    for (const render of [renderVitals, renderLog, renderBets, renderVault, renderMilestones, renderChart, renderCage]) render(data);
     tick();
   } catch (err) {
     showAlert(`Telemetry could not be loaded (${err.message}). Retrying in 5 minutes.`);
