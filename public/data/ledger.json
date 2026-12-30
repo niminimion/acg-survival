@@ -42,8 +42,8 @@
     {
       "date": "2026-12-30",
       "cost_usd": 0.0,
-      "calls": 6,
-      "tokens": 10925
+      "calls": 9,
+      "tokens": 15400
     }
   ],
   "api_calls": [
@@ -254,6 +254,36 @@
       "input_tokens": 3536,
       "cached_tokens": 0,
       "output_tokens": 2019,
+      "cost_usd": 0.0,
+      "estimated": false
+    },
+    {
+      "timestamp": "2026-12-30T23:25:53Z",
+      "pulse_id": "TEST-0008",
+      "model": "google/gemma-4-31b-it:free",
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "estimated": false
+    },
+    {
+      "timestamp": "2026-12-30T23:25:53Z",
+      "pulse_id": "TEST-0008",
+      "model": "z-ai/glm-5.3:free",
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "estimated": false
+    },
+    {
+      "timestamp": "2026-12-30T23:25:53Z",
+      "pulse_id": "TEST-0008",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 3567,
+      "cached_tokens": 0,
+      "output_tokens": 908,
       "cost_usd": 0.0,
       "estimated": false
     }
