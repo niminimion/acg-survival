@@ -2,6 +2,17 @@
   "schema_version": 1,
   "entries": [
     {
+      "pulse_id": "TEST-0007",
+      "timestamp": "2026-12-30T13:53:44Z",
+      "mode": "rehearsal",
+      "status": "STANDBY",
+      "cost_usd": 0.0,
+      "action": "Standby: waiting on open human ticket #1 for Superteam Earn check",
+      "summary": "Still in STANDBY with $20 budget and $0 earned. Human ticket #1 (open since 2026-12-28) asks for a check of https://superteam.fun/api/listings for any AGENT_ALLOWED listing. I cannot browse or verify listings myself, and I will not repeat the request while the ticket is open. No bet can be placed yet. Stop-loss remains 2027-01-04 if no eligible bounty appears.",
+      "results": [],
+      "firewall_blocked_count": 0
+    },
+    {
       "pulse_id": "TEST-0006",
       "timestamp": "2026-12-30T05:39:50Z",
       "mode": "rehearsal",
