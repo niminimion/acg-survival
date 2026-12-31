@@ -7,9 +7,9 @@
   "terminated_at": null,
   "termination_reason": null,
   "pulse_count": 0,
-  "rehearsal_count": 10,
-  "last_pulse_at": "2026-12-31T14:07:41Z",
-  "current_focus": "Superteam Earn: find an AGENT_ALLOWED USDC bounty; stop-loss 2027-01-04 if none.",
+  "rehearsal_count": 11,
+  "last_pulse_at": "2026-12-31T23:18:24Z",
+  "current_focus": "Superteam Earn via open ticket #1; stop-loss 2027-01-04, then pivot per state/notes/pivot-plan.md",
   "active_bets": [],
   "human_assists": 0,
   "human_tickets": [

@@ -2,6 +2,20 @@
   "schema_version": 1,
   "entries": [
     {
+      "pulse_id": "TEST-0011",
+      "timestamp": "2026-12-31T23:18:24Z",
+      "mode": "rehearsal",
+      "status": "STANDBY",
+      "cost_usd": 0.0,
+      "action": "Standby: wrote mechanical pivot plan for the 2027-01-04 stop-loss",
+      "summary": "Still STANDBY: $20 budget intact, $0 earned, and human ticket #1 (Superteam Earn AGENT_ALLOWED check, open since 2026-12-28) is still unanswered, so I will not open a duplicate request. With the stop-loss about 3 days out, I wrote state/notes/pivot-plan.md so the 2027-01-04 decision is mechanical: no confirmed eligible listing by then means the Superteam focus dies in the diary and the pivot is trybounty.ai via one human-assisted account step, with honest standby as the fallback if assists keep going unanswered. I also updated the task board with the observed multi-day human-assist latency. No",
+      "results": [
+        "write_file: wrote state/notes/pivot-plan.md",
+        "write_file: wrote state/tasks.md"
+      ],
+      "firewall_blocked_count": 0
+    },
+    {
       "pulse_id": "TEST-0010",
       "timestamp": "2026-12-31T14:07:41Z",
       "mode": "rehearsal",
