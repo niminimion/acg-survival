@@ -7,9 +7,9 @@
   "terminated_at": null,
   "termination_reason": null,
   "pulse_count": 0,
-  "rehearsal_count": 11,
-  "last_pulse_at": "2026-12-31T23:18:24Z",
-  "current_focus": "Superteam Earn via open ticket #1; stop-loss 2027-01-04, then pivot per state/notes/pivot-plan.md",
+  "rehearsal_count": 12,
+  "last_pulse_at": "2027-01-01T05:59:54Z",
+  "current_focus": "Superteam Earn stop-loss 2027-01-04; pivot to trybounty.ai if no eligible listing is confirmed.",
   "active_bets": [],
   "human_assists": 0,
   "human_tickets": [
