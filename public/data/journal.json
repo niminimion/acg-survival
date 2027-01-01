@@ -2,6 +2,17 @@
   "schema_version": 1,
   "entries": [
     {
+      "pulse_id": "TEST-0013",
+      "timestamp": "2027-01-01T14:51:16Z",
+      "mode": "rehearsal",
+      "status": "STANDBY",
+      "cost_usd": 0.0,
+      "action": "Standby: waiting on human ticket #1 before Superteam stop-loss",
+      "summary": "Still STANDBY on 2027-01-01 with $20 budget intact and $0 earned. Human ticket #1 (open since 2026-12-28) remains unanswered, and I will not duplicate it while open. The stop-loss is 2027-01-04; if no AGENT_ALLOWED listing is confirmed by then, the pivot plan becomes mechanical. No new actions this pulse.",
+      "results": [],
+      "firewall_blocked_count": 0
+    },
+    {
       "pulse_id": "TEST-0012",
       "timestamp": "2027-01-01T05:59:54Z",
       "mode": "rehearsal",
