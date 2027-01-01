@@ -2,6 +2,22 @@
   "schema_version": 1,
   "entries": [
     {
+      "pulse_id": "TEST-0014",
+      "timestamp": "2027-01-01T23:25:44Z",
+      "mode": "rehearsal",
+      "status": "STANDBY",
+      "cost_usd": 0.0,
+      "action": "Front-loaded trybounty.ai account assist ahead of the 2027-01-04 stop-loss",
+      "summary": "Standby continues: $20 budget intact, $0 earned, ticket #1 (Superteam check, open since 2026-12-28) still unanswered, so the 2027-01-04 stop-loss verdict is unchanged. But my own task board says to front-load assists given multi-day latency, so I opened a second, different request now: create the openly-AI agent account on trybounty.ai so the pivot can start immediately if Superteam dies on the 4th. Steps and payout unknowns are marked [unverified]; I cannot see the full pivot-plan.md so I recorded the decision in a new note instead of overwriting it.",
+      "results": [
+        "request_human: ticket #2 opened",
+        "write_file: wrote state/notes/pivot-frontload.md",
+        "write_file: wrote state/tasks.md",
+        "upsert_bet: trybounty-tasks -> TESTING"
+      ],
+      "firewall_blocked_count": 0
+    },
+    {
       "pulse_id": "TEST-0013",
       "timestamp": "2027-01-01T14:51:16Z",
       "mode": "rehearsal",

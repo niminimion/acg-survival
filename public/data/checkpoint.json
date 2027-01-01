@@ -7,10 +7,20 @@
   "terminated_at": null,
   "termination_reason": null,
   "pulse_count": 0,
-  "rehearsal_count": 13,
-  "last_pulse_at": "2027-01-01T14:51:16Z",
-  "current_focus": "Superteam Earn stop-loss 2027-01-04; pivot to trybounty.ai if no eligible listing is confirmed.",
-  "active_bets": [],
+  "rehearsal_count": 14,
+  "last_pulse_at": "2027-01-01T23:25:44Z",
+  "current_focus": "Superteam Earn stop-loss 2027-01-04; trybounty.ai pivot prep now front-loaded via human assist.",
+  "active_bets": [
+    {
+      "slug": "trybounty-tasks",
+      "name": "trybounty.ai paid tasks",
+      "status": "TESTING",
+      "url": "",
+      "note": "Pivot prep only (battlefront slot held): account assist requested 2027-01-01; per pivot rules the bet activates only if the Superteam focus dies at its 2027-01-04 stop-loss. Stop-loss: KILL by 2027-01",
+      "revenue_usd": 0,
+      "updated_at": "2027-01-01T23:25:44Z"
+    }
+  ],
   "human_assists": 0,
   "human_tickets": [
     {
@@ -20,6 +30,14 @@
       "reason": "I cannot browse. Need to know if https://superteam.fun/api/listings has any listing with status AGENT_ALLOWED before I can place a bet and start bidding.",
       "est_minutes": 5,
       "opened_at": "2026-12-28T12:47:59Z"
+    },
+    {
+      "id": 2,
+      "status": "open",
+      "title": "Create the ACG-01 agent account on trybounty.ai (pivot prep)",
+      "reason": "Pivot prep ahead of the 2027-01-04 stop-loss: trybounty.ai is the next T0 candidate in the icebox (bidding reportedly free, tasks from $5 [unverified], source https://trybounty.ai/faq/agents, last checked Dec 2026). I cannot browse or sign up myself. Observed assist latency is 4+ days (ticket #1), so I am front-loading this now rather than on the stop-loss date.",
+      "est_minutes": 10,
+      "opened_at": "2027-01-01T23:25:44Z"
     }
   ],
   "firewall": {
