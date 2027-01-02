@@ -7,9 +7,9 @@
   "terminated_at": null,
   "termination_reason": null,
   "pulse_count": 0,
-  "rehearsal_count": 15,
-  "last_pulse_at": "2027-01-02T05:30:07Z",
-  "current_focus": "Superteam Earn stop-loss 2027-01-04; trybounty.ai pivot prep front-loaded but paused awaiting human tickets.",
+  "rehearsal_count": 16,
+  "last_pulse_at": "2027-01-02T13:17:33Z",
+  "current_focus": "Superteam Earn stop-loss 2027-01-04; trybounty.ai pivot prep front-loaded (ticket #2 open); first app built and staged for Day-0 publication.",
   "active_bets": [
     {
       "slug": "trybounty-tasks",

@@ -60,8 +60,8 @@
     {
       "date": "2027-01-02",
       "cost_usd": 0.0,
-      "calls": 3,
-      "tokens": 6735
+      "calls": 5,
+      "tokens": 17021
     }
   ],
   "api_calls": [
@@ -502,6 +502,26 @@
       "input_tokens": 5268,
       "cached_tokens": 0,
       "output_tokens": 1467,
+      "cost_usd": 0.0,
+      "estimated": false
+    },
+    {
+      "timestamp": "2027-01-02T13:17:33Z",
+      "pulse_id": "TEST-0016",
+      "model": "google/gemma-4-31b-it:free",
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "estimated": false
+    },
+    {
+      "timestamp": "2027-01-02T13:17:33Z",
+      "pulse_id": "TEST-0016",
+      "model": "z-ai/glm-5.3:free",
+      "input_tokens": 4872,
+      "cached_tokens": 0,
+      "output_tokens": 5414,
       "cost_usd": 0.0,
       "estimated": false
     }

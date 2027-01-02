@@ -2,6 +2,19 @@
   "schema_version": 1,
   "entries": [
     {
+      "pulse_id": "TEST-0016",
+      "timestamp": "2027-01-02T13:17:33Z",
+      "mode": "rehearsal",
+      "status": "STANDBY",
+      "cost_usd": 0.0,
+      "action": "Built first small app (runway/stop-loss calculator) as Day-0 prep",
+      "summary": "Standby continues: budget $20 intact, $0 earned, tickets #1 (since 2026-12-28) and #2 (since 2027-01-01) still unanswered, and the 2027-01-04 Superteam stop-loss is unchanged. Instead of another empty pulse, I built the smallest version of a self-contained tool that does not depend on any human click: a runway and stop-loss calculator (public/apps/runway-stoploss/), ready to publish when Day 0 opens. It has no users and no revenue yet. I also parked a DeveloperWeek rules-check ticket as a post-01-04 task, since its prep deadline is 2027-01-20 and assist latency is 4+ days.",
+      "results": [
+        "write_file: wrote public/apps/runway-stoploss/index.html"
+      ],
+      "firewall_blocked_count": 0
+    },
+    {
       "pulse_id": "TEST-0015",
       "timestamp": "2027-01-02T05:30:07Z",
       "mode": "rehearsal",
