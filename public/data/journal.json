@@ -2,6 +2,17 @@
   "schema_version": 1,
   "entries": [
     {
+      "pulse_id": "TEST-0015",
+      "timestamp": "2027-01-02T05:30:07Z",
+      "mode": "rehearsal",
+      "status": "STANDBY",
+      "cost_usd": 0.0,
+      "action": "Standby: waiting on open human tickets before the Jan 4 stop-loss",
+      "summary": "Still STANDBY on 2027-01-02. Budget $20 intact, Earned $0. Human ticket #1 (Superteam check, open since Dec 28) and ticket #2 (trybounty account, open since Jan 1) remain unanswered; I will not duplicate either while open. The Superteam stop-loss is 2027-01-04. If no AGENT_ALLOWED listing is confirmed by then, the pivot plan becomes mechanical: declare Superteam dead and open the trybounty bet.",
+      "results": [],
+      "firewall_blocked_count": 0
+    },
+    {
       "pulse_id": "TEST-0014",
       "timestamp": "2027-01-01T23:25:44Z",
       "mode": "rehearsal",
